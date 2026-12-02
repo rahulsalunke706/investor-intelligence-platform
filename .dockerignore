@@ -1,0 +1,10 @@
+.venv
+.git
+__pycache__
+.env
+.vscode
+
+data/raw_pdfs
+data/markdown
+
+*.pyc
