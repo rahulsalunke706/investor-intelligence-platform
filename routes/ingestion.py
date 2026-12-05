@@ -3,7 +3,8 @@ import shutil
 from pathlib import Path
 
 from fastapi import APIRouter, File, UploadFile
-from langchain_community.embeddings import OllamaEmbeddings
+#from langchain_community.embeddings import OllamaEmbeddings
+from embeddings.openrouter_embeddings import OpenRouterEmbeddings
 
 from ingestion.ingest_documents import ingest_document
 from vectorstore.azure_ai_search import AzureAISearchVectorStore
@@ -31,9 +32,7 @@ async def upload_document(
             buffer
         )
 
-    embeddings = OllamaEmbeddings(
-        model="nomic-embed-text"
-    )
+    embeddings = OpenRouterEmbeddings()
 
     vector_store = AzureAISearchVectorStore(
         endpoint=os.getenv("AZURE_SEARCH_ENDPOINT"),

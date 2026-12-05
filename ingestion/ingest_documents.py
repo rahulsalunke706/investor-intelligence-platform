@@ -4,7 +4,6 @@ from pathlib import Path
 from ingestion.pdf_to_markdown import PDFToMarkdownConverter
 from ingestion.semantic_chunker import chunk_markdown
 from vectorstore.azure_ai_search import AzureAISearchVectorStore
-
 load_dotenv()
 from rag.kpi_extractor_rag import Retriever
 from rag.kpi_extractor_rag import extract_financial_metrics
@@ -128,11 +127,9 @@ def ingest_document(
 
 def ingest_directory(input_dir: str) -> None:
 
-    from langchain_community.embeddings import OllamaEmbeddings
+    from embeddings.openrouter_embeddings import OpenRouterEmbeddings
 
-    embeddings = OllamaEmbeddings(
-        model="nomic-embed-text"
-    )
+    embeddings = OpenRouterEmbeddings()
 
     vector_store = AzureAISearchVectorStore(
     endpoint=os.getenv("AZURE_SEARCH_ENDPOINT"),

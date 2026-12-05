@@ -10,84 +10,46 @@ from azure.search.documents.indexes.models import (
     SearchIndex,
     SimpleField,
     VectorSearch,
-    VectorSearchProfile
+    VectorSearchProfile,
 )
 
 load_dotenv()
 
 
 def create_index(
-    endpoint: str,
-    api_key: str,
-    index_name: str,
-    embedding_dimensions: int = 768
+    endpoint: str, api_key: str, index_name: str, embedding_dimensions: int = 768
 ):
 
     client = SearchIndexClient(
-        endpoint=endpoint,
-        credential=AzureKeyCredential(api_key)
+        endpoint=endpoint, credential=AzureKeyCredential(api_key)
     )
 
     fields = [
+        SimpleField(name="id", type=SearchFieldDataType.String, key=True),
+        SimpleField(name="company", type=SearchFieldDataType.String, filterable=True),
+        SimpleField(name="year", type=SearchFieldDataType.String, filterable=True),
         SimpleField(
-            name="id",
-            type=SearchFieldDataType.String,
-            key=True
+            name="source_file", type=SearchFieldDataType.String, filterable=True
         ),
-
-        SimpleField(
-            name="company",
-            type=SearchFieldDataType.String,
-            filterable=True
-        ),
-
-        SimpleField(
-            name="year",
-            type=SearchFieldDataType.String,
-            filterable=True
-        ),
-
-        SimpleField(
-            name="source_file",
-            type=SearchFieldDataType.String,
-            filterable=True
-        ),
-
-        SearchField(
-            name="content",
-            type=SearchFieldDataType.String,
-            searchable=True
-        ),
-
+        SearchField(name="content", type=SearchFieldDataType.String, searchable=True),
         SearchField(
             name="content_vector",
-            type=SearchFieldDataType.Collection(
-                SearchFieldDataType.Single
-            ),
+            type=SearchFieldDataType.Collection(SearchFieldDataType.Single),
             vector_search_dimensions=embedding_dimensions,
-            vector_search_profile_name="vector-profile"
-        )
+            vector_search_profile_name="vector-profile",
+        ),
     ]
 
     vector_search = VectorSearch(
-        algorithms=[
-            HnswAlgorithmConfiguration(
-                name="hnsw-config"
-            )
-        ],
+        algorithms=[HnswAlgorithmConfiguration(name="hnsw-config")],
         profiles=[
             VectorSearchProfile(
-                name="vector-profile",
-                algorithm_configuration_name="hnsw-config"
+                name="vector-profile", algorithm_configuration_name="hnsw-config"
             )
-        ]
+        ],
     )
 
-    index = SearchIndex(
-        name=index_name,
-        fields=fields,
-        vector_search=vector_search
-    )
+    index = SearchIndex(name=index_name, fields=fields, vector_search=vector_search)
 
     client.create_or_update_index(index)
 
@@ -100,5 +62,5 @@ if __name__ == "__main__":
         endpoint=os.getenv("AZURE_SEARCH_ENDPOINT"),
         api_key=os.getenv("AZURE_SEARCH_API_KEY"),
         index_name=os.getenv("AZURE_SEARCH_INDEX_NAME"),
-        embedding_dimensions=768
+        embedding_dimensions=2048,
     )

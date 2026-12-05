@@ -49,11 +49,9 @@ def chunk_markdown(
     )
 
 if __name__ == "__main__":
-    from langchain_community.embeddings import OllamaEmbeddings
+    from embeddings.openrouter_embeddings import OpenRouterEmbeddings
 
-    embeddings = OllamaEmbeddings(
-        model="nomic-embed-text"
-    )
+    embeddings = OpenRouterEmbeddings()
 
     markdown_file = "../data/markdown/Annual_Report_2024_Ecoreco_Park_Pvt_Ltd.md"
 
