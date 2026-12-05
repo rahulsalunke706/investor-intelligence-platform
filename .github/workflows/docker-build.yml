@@ -17,4 +17,4 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build -t investor-intelligence.
+          docker build -t investor-intelligence .
